@@ -1,0 +1,18 @@
+1. Extensões do VSCode:
+Wokwi for VS Code
+ESP-IDF
+PyMakr
+
+2. Instalar ESP-IDF
+ESP
+5.4.4v
+
+3. Instalar .bin e .elf
+https://micropython.org/download/ESP32_GENERIC/
+v1.23.0
+
+4. Rodar main.py no simulador:
+pip install mpremote==1.23
+python -m mpremote connect port:rfc2217://localhost:4000 fs cp ssd1306.py :ssd1306.py + fs cp main.py :main.py
+>>> import machine
+>>> machine.reset()

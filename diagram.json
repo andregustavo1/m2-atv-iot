@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "author": "",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -172.8,
+      "left": -110.36,
+      "attrs": { "env": "micropython-20231227-v1.22.0" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -35.26,
+      "left": 86.63,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -297.3, "left": -178.2, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -323.2,
+      "left": -37.6,
+      "attrs": {}
+    },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -296.1, "left": -388.1, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -236, "left": 194.22, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led_sala",
+      "top": 120,
+      "left": -150,
+      "attrs": { "color": "blue", "label": "Luz Sala" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarme",
+      "top": 120,
+      "left": -80,
+      "attrs": { "color": "red", "label": "Alarme" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_portao",
+      "top": 100,
+      "left": 40,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "oled1:SCL", "esp:22", "green", [ "v0" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "v0" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v0" ] ],
+    [ "esp:3V3", "ldr1:VCC", "green", [ "h0" ] ],
+    [ "ldr1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "ldr1:AO", "esp:34", "green", [ "h0" ] ],
+    [ "ultrasonic1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "ultrasonic1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "ultrasonic1:TRIG", "esp:5", "green", [ "v0" ] ],
+    [ "ultrasonic1:ECHO", "esp:18", "green", [ "v0" ] ],
+    [ "pir1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pir1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "pir1:OUT", "esp:19", "green", [ "v0" ] ],
+
+    [ "esp:GND.2", "led_sala:C", "black", [ "v0" ] ],
+    [ "esp:2", "led_sala:A", "blue", [ "v0" ] ],
+
+    [ "esp:GND.2", "led_alarme:C", "black", [ "v0" ] ],
+    [ "esp:12", "led_alarme:A", "red", [ "v0" ] ],
+
+    [ "esp:GND.2", "servo_portao:GND", "black", [ "v0" ] ],
+    [ "esp:3V3", "servo_portao:VCC", "red", [ "v0" ] ],
+    [ "esp:13", "servo_portao:PWM", "purple", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
